@@ -365,5 +365,228 @@
         "text": "Live verification and payments depend on their production setup. Test identities and demo profiles are kept distinct from real members."
       }
     ]
+  },
+  {
+    "slug": "miro",
+    "name": "Miro",
+    "category": "OpenAI × Coupang AI Grand Prix",
+    "status": "Prototype",
+    "role": "Product design",
+    "tone": "pink",
+    "intro": "An AI stylist that helps you plan an outfit around clothes you already own.",
+    "description": "Miro is a shopping prototype that lets you describe an occasion, preview an outfit on a personalised character and save the looks you like.",
+    "story": "Would i actually wear this jacket with anything in my wardrobe? That was the question i wanted Miro to help answer before someone buys it.",
+    "tags": [
+      "Fashion",
+      "AI",
+      "Shopping"
+    ],
+    "links": [],
+    "featuresTitle": "From an invitation to an outfit",
+    "features": [
+      {
+        "title": "Describe the occasion",
+        "text": "Tell the stylist where you are going, what you want to spend and which pieces you already have."
+      },
+      {
+        "title": "Try a different look",
+        "text": "Swap a jacket or bag on your character and see how the pieces look together."
+      },
+      {
+        "title": "Save the shortlist",
+        "text": "Keep favourite combinations in your wardrobe and look up individual pieces through retailer links."
+      }
+    ],
+    "principle": {
+      "title": "A preview has limits",
+      "text": "The character helps you compare colours and silhouettes. It cannot tell you whether a particular size will fit."
+    },
+    "contribution": "i designed the shopping experience around a whole outfit, from the first question to a saved look.",
+    "contributions": [
+      {
+        "title": "Styling conversations",
+        "text": "i connected the stylist’s suggestions to choices such as budget, occasion and garment care."
+      },
+      {
+        "title": "Wardrobe design",
+        "text": "i made it possible to try variations on a character and keep favourite combinations for later."
+      }
+    ],
+    "stack": [
+      {
+        "layer": "Interface",
+        "tools": "Conversational styling",
+        "purpose": "A shopper can refine a suggestion by asking a follow-up question."
+      },
+      {
+        "layer": "Preview",
+        "tools": "Interactive avatar",
+        "purpose": "The character shows the outfit as individual pieces change."
+      }
+    ],
+    "milestonesTitle": "Competition prototype",
+    "milestones": [
+      {
+        "label": "OpenAI × Coupang AI Grand Prix",
+        "text": "i built Miro for the competition. The prototype includes simulated checkout and friends’ activity."
+      }
+    ],
+    "competition": true
+  },
+  {
+    "slug": "forge",
+    "name": "Forge",
+    "category": "Stripe Hackathon",
+    "status": "3rd place",
+    "role": "Product design & development",
+    "tone": "orange",
+    "intro": "One place to sell tickets, run a team event and keep score live.",
+    "description": "Forge helps organisers run workshops, game nights and sports days. Guests scan a QR code to join from their phones while the host runs the event on a shared screen.",
+    "story": "Running a game night can mean switching between a group chat, a timer and a spreadsheet. i wanted the host to be able to look up and enjoy the game too.",
+    "tags": [
+      "Events",
+      "Payments",
+      "Stripe"
+    ],
+    "links": [
+      {
+        "label": "Try the demo",
+        "url": "https://forged-sandbox.vercel.app",
+        "description": "Explore the sandbox, currently branded Forged."
+      }
+    ],
+    "featuresTitle": "From invitations to the final score",
+    "features": [
+      {
+        "title": "Plan the rounds",
+        "text": "Choose a preset or lay out activities and breaks on a timeline."
+      },
+      {
+        "title": "Invite the group",
+        "text": "Share a link or QR code. Guests can join a team in their browser."
+      },
+      {
+        "title": "Run the event",
+        "text": "Start each round and keep the timer and leaderboard in sync across the room."
+      }
+    ],
+    "principle": {
+      "title": "Keep the host in the room",
+      "text": "The next round, time remaining and current scores are visible together so the organiser can keep the event moving."
+    },
+    "contribution": "i built the host and guest experiences and connected them to a ticketing flow for paid events.",
+    "contributions": [
+      {
+        "title": "Event tools",
+        "text": "i brought the schedule, QR entry and team scoring into the same live session."
+      },
+      {
+        "title": "Tickets",
+        "text": "i connected the organiser’s ticket price to the checkout guests see when they register."
+      }
+    ],
+    "stack": [
+      {
+        "layer": "Tickets",
+        "tools": "Stripe Checkout",
+        "purpose": "Guests can pay for a ticket through a hosted checkout page."
+      },
+      {
+        "layer": "Organisers",
+        "tools": "Stripe Connect",
+        "purpose": "Connect routes ticket proceeds to the event organiser in the sandbox."
+      }
+    ],
+    "milestonesTitle": "Competition result",
+    "milestones": [
+      {
+        "label": "3rd place · Stripe Hackathon",
+        "text": "Forge placed third at the Stripe Hackathon in November 2026."
+      }
+    ],
+    "competition": true
+  },
+  {
+    "slug": "one-of-us-is-an-ai",
+    "name": "One of Us Is an AI",
+    "category": "Supabase × OpenAI × Stripe",
+    "status": "2nd place",
+    "role": "Game design & development",
+    "tone": "green",
+    "intro": "Everyone answers the same prompt. Can you spot the AI among your friends?",
+    "description": "One of Us Is an AI is a multiplayer party game. An AI slips an answer into the pile, and the room has to work out which one it wrote.",
+    "story": "The fun starts when someone has to defend a perfectly human answer that sounds suspiciously robotic. i wanted the phones to handle the voting and leave the debate to the people in the room.",
+    "tags": [
+      "Party game",
+      "AI",
+      "Multiplayer"
+    ],
+    "links": [
+      {
+        "label": "Play the game",
+        "url": "https://one-of-us-is-an-ai.vercel.app",
+        "description": "Host a room, join friends or try a sample round."
+      },
+      {
+        "label": "View on GitHub",
+        "url": "https://github.com/jaetxylor/one-of-us-is-an-ai",
+        "description": "Explore the source code and game rules."
+      }
+    ],
+    "featuresTitle": "How a round works",
+    "features": [
+      {
+        "title": "Join the room",
+        "text": "Scan the host’s QR code, choose a name and answer a shared prompt."
+      },
+      {
+        "title": "Find the impostor",
+        "text": "Read the shuffled answers, debate them out loud and vote privately."
+      },
+      {
+        "title": "Reveal the vote",
+        "text": "The humans win if the AI answer gets the most votes outright. A tie goes to the AI."
+      }
+    ],
+    "principle": {
+      "title": "One secret until the reveal",
+      "text": "Players see the same list in the same order. Names and vote counts stay hidden until everyone has voted."
+    },
+    "contribution": "i designed the round and built the game so a group can start playing from their phones.",
+    "contributions": [
+      {
+        "title": "Game design",
+        "text": "i set the voting rules and designed the reveal around the moment everyone finds out who wrote what."
+      },
+      {
+        "title": "Multiplayer",
+        "text": "i connected room entry, answer submission and private voting to the host’s screen."
+      }
+    ],
+    "stack": [
+      {
+        "layer": "Rooms",
+        "tools": "Supabase",
+        "purpose": "Postgres stores each round and Realtime keeps the players in sync."
+      },
+      {
+        "layer": "AI player",
+        "tools": "OpenAI",
+        "purpose": "A server function generates one answer to the same prompt the humans receive."
+      },
+      {
+        "layer": "Shop",
+        "tools": "Stripe Checkout",
+        "purpose": "Players can explore themed prompt packs through a sandbox checkout."
+      }
+    ],
+    "milestonesTitle": "Competition result",
+    "milestones": [
+      {
+        "label": "2nd place · Supabase × OpenAI × Stripe",
+        "text": "One of Us Is an AI placed second at Builder Day in December 2026."
+      }
+    ],
+    "competition": true
   }
 ]

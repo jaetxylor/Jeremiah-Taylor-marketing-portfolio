@@ -4,7 +4,7 @@ export function renderProject(p, next, { e, tags, brandArt }) {
     const url = new URL(link.url);
     if (url.protocol !== 'https:') throw new Error(`Unsupported project link: ${p.slug}`);
   }
-  const nav = [['story', 'The story'], ['features', 'What it does'], ['contribution', 'My contribution'], ['stack', 'Tech stack'], ['milestones', 'Milestones'], ['links', 'Explore further']];
+  const nav = [['story', 'The story'], ['features', 'What it does'], ['contribution', 'My contribution'], ['stack', 'Tech stack'], ['milestones', 'Milestones'], ...(p.links.length ? [['links', 'Explore further']] : [])];
   const external = link => `href="${e(link.url)}" target="_blank" rel="noopener noreferrer"`;
   return `<article class="wrap project-detail">
     <header class="page-top project-heading">
@@ -12,9 +12,9 @@ export function renderProject(p, next, { e, tags, brandArt }) {
       <p class="eyebrow">${e(p.category)} / ${e(p.status)}</p>
       <h1>${e(p.name)}</h1>
       <p class="intro">${e(p.intro)}</p>
-      <div class="project-quick-links">
+      ${p.links.length ? `<div class="project-quick-links">
         ${p.links.slice(0, p.slug === 'insourceai' ? 3 : 1).map((link, i) => `<a class="button ${i === 0 ? 'button-dark' : 'button-light'}" ${external(link)}>${e(link.label)}</a>`).join('')}
-      </div>
+      </div>` : ''}
     </header>
     <div class="detail-layout project-story-layout">
       <aside class="detail-aside">
@@ -48,10 +48,10 @@ export function renderProject(p, next, { e, tags, brandArt }) {
           <p class="eyebrow">05 / Progress</p><h2>${e(p.milestonesTitle)}</h2>
           <ul class="project-milestones">${p.milestones.map(m => `<li><h3>${e(m.label)}</h3><p>${e(m.text)}</p></li>`).join('')}</ul>
         </section>
-        <section id="links" class="case-section">
+        ${p.links.length ? `<section id="links" class="case-section">
           <p class="eyebrow">06 / Keep exploring</p><h2>See it for yourself</h2>
           <div class="project-resource-list">${p.links.map(l => `<a ${external(l)}><span><strong>${e(l.label)}</strong><span>${e(l.description)}</span></span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a>`).join('')}</div>
-        </section>
+        </section>` : ''}
       </div>
     </div>
     <a class="next-project" href="/projects/${e(next.slug)}/"><span class="eyebrow">Next project</span><strong>${e(next.name)}</strong></a>

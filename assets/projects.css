@@ -62,3 +62,19 @@ body[data-page="projects"] { overflow-x: clip; }
   .project-feature-list li { gap: 12px; grid-template-columns: 22px minmax(0, 1fr); }
   .project-principle { padding-left: 16px; }
 }
+
+.project-info .competition-result {
+  display: inline-block;
+  margin-inline-start: .45em;
+  padding: .15em .65em;
+  border: 1px solid currentColor;
+  border-radius: 1em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.project-card[data-category="competition"] .brand-art img { width: 100%; height: 100%; }
+.brand-art-miro { background: #f9dadf; }
+.brand-art-forge { background: #ff7848; }
+.brand-art-one-of-us-is-an-ai { background: #b8f497; }
+.project-card-actions { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.project-card-intro { font-size: 14px; line-height: 1.6; color: var(--muted); }
