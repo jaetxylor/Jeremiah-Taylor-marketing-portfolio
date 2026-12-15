@@ -522,7 +522,13 @@
       }
     ],
     "competition": true,
-    "credit": "i built Forge with Syed Ahmad and Sebastian. Thank you both for making it possible."
+    "credit": "i built Forge with Syed Ahmad and Sebastian. Thank you both for making it possible.",
+    "screenshot": {
+      "src": "forge-live.jpg",
+      "width": 1363,
+      "height": 767,
+      "alt": "The Forged demo shows how to join or run a team event, with a timer, join code and live leaderboard."
+    }
   },
   {
     "slug": "one-of-us-is-an-ai",
@@ -605,6 +611,12 @@
         "text": "One of Us Is an AI placed second at Builder Day in December 2026."
       }
     ],
-    "competition": true
+    "competition": true,
+    "screenshot": {
+      "src": "one-of-us-game.jpg",
+      "width": 1363,
+      "height": 936,
+      "alt": "One of Us Is an AI home screen with the robot, room code entry and options to host or try a sample round."
+    }
   }
 ]

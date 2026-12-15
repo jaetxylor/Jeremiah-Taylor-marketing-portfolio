@@ -1,10 +1,39 @@
-import {CARDS,LABELS,KEY,emptySave,parseSave,rollPack,addPack} from './jae-packs-core.mjs?v=2';
-let dialog,save,tab='packs',opener,storageOK=true,busy=false,filter='all',fresh=new Set();
+import {CARDS,LABELS,KEY,emptySave} from './jae-packs-core.mjs?v=2';
+import {loadBinder,commitBinder} from './jae-binder.mjs?v=1';
+let dialog,save,tab='packs',opener,problem='',busy=false,filter='all',fresh=new Set();
 const total=CARDS.length;
 const number=id=>String(id).padStart(2,'0');
 const art=id=>`/assets/jae-cards/${number(id)}.svg?v=3`;
-function read(){try{return parseSave(localStorage.getItem(KEY));}catch{storageOK=false;return emptySave();}}
-function persist(){try{localStorage.setItem(KEY,JSON.stringify(save));storageOK=true;}catch{storageOK=false;}}
+function syncBinder(){
+ try { save=loadBinder(localStorage);problem=''; }
+ catch { save??=emptySave();problem='Cannot load your binder. Check browser storage and retry before opening a pack.'; }
+}
+function refreshBinder(){
+ if(busy)return;
+ syncBinder();
+ if(dialog.open)render();
+}
+function saveAction(button,slots=null){
+ if(busy||problem||!button.isConnected)return;
+ const commit=()=>{
+  if(busy||problem||!dialog.open||!button.isConnected)return;
+  const result=commitBinder(localStorage,save,slots);
+  save=result.saved;
+  if(result.refresh){render();return;}
+  if(slots!==null)reveal(slots);
+  else animatePack(button);
+ };
+ const failed=()=>{
+  busy=false;
+  problem='Could not confirm your save. Check browser storage, then retry to reload your binder.';
+  render();
+  dialog.querySelector('[data-retry]')?.focus();
+ };
+ try{
+  if(navigator.locks)navigator.locks.request(KEY,commit).catch(failed);
+  else commit();
+ }catch{failed();}
+}
 function cardHTML(id,{back=false,locked=false,index=null}={}){
  const c=CARDS[id-1],secret=c.rarity==='secret',hidden=locked&&secret;
  if(back)return `<button class="jp-card jp-back" data-reveal="${index}" aria-label="Reveal card ${index+1} of 5"><span class="jp-back-ring">✦</span><strong>PSRMALAM</strong><span>little moments</span><small>Tap to reveal · ${index+1}/5</small></button>`;
@@ -16,21 +45,13 @@ function stats(){const unique=Object.keys(save.counts).length;return `<div class
 function render(){
  fresh=new Set(save.last.filter(id=>save.counts[id]===1));
  const allRevealed=save.revealed.length===5,hasPack=save.last.length===5;
- dialog.innerHTML=`<div class="jp-shell"><header class="jp-header"><div><p class="jp-kicker">A secret corner of PSRMALAM</p><h2 id="jp-title">Little <em>moments.</em></h2><p>${total} versions of Jae. Five little surprises in every pack.</p></div><button class="jp-close" data-close aria-label="Close pack game">×</button></header>${stats()}<div class="jp-tabs" role="group" aria-label="Game view"><button data-tab="packs" aria-pressed="${tab==='packs'}">The pack room</button><button data-tab="binder" aria-pressed="${tab==='binder'}">My binder <span>${Object.keys(save.counts).length}/${total}</span></button></div><div class="jp-content">${tab==='packs'?`
+ dialog.innerHTML=`<div class="jp-shell"><header class="jp-header"><div><p class="jp-kicker">A secret corner of PSRMALAM</p><h2 id="jp-title">Little <em>moments.</em></h2><p>${total} versions of Jae. Five little surprises in every pack.</p></div><button class="jp-close" data-close aria-label="Close pack game">×</button></header>${stats()}${problem ? `<div class="jp-save-error" role="alert">${problem} <button data-retry>Retry</button></div>` : hasPack ? '<p class="jp-saved" role="status">All 5 cards saved to My binder on this browser.</p>' : ''}<div class="jp-tabs" role="group" aria-label="Game view"><button data-tab="packs" aria-pressed="${tab==='packs'}">The pack room</button><button data-tab="binder" aria-pressed="${tab==='binder'}">My binder <span>${Object.keys(save.counts).length}/${total}</span></button></div><div class="jp-content">${tab==='packs'?`
  ${hasPack?`<div class="jp-reveal-heading"><p>${allRevealed?'Your five little moments.':`Tap any card to reveal it. ${save.revealed.length} of 5 revealed.`}</p>${allRevealed?'':'<button class="jp-text-button" data-reveal-all>Reveal all</button>'}</div><div class="jp-pulls">${save.last.map((id,i)=>cardHTML(id,{index:i,back:!save.revealed.includes(i)})).join('')}</div>`:`<div class="jp-welcome"><p class="jp-kicker">SERIES 01 · LITTLE MOMENTS</p><p>You found it.<br>There is a whole little world in here.</p></div>`}
  ${!hasPack||allRevealed?packStage(hasPack):''}
- `:`<div class="jp-binder-tools"><label for="jp-filter">Show cards</label><select id="jp-filter"><option value="all">All ${total} cards</option><option value="owned">Collected</option><option value="missing">Still to find</option>${Object.entries(LABELS).map(([r,label])=>`<option value="${r}">${label}</option>`).join('')}</select><p>Duplicates stay in your collection.</p></div><div class="jp-binder">${CARDS.filter(c=>filter==='all'||filter==='owned'&&save.counts[c.id]||filter==='missing'&&!save.counts[c.id]||filter===c.rarity).map(c=>cardHTML(c.id,{locked:!save.counts[c.id]})).join('')||'<p class="jp-empty">No cards here yet. Your next pack is waiting.</p>'}</div>`}</div><footer class="jp-game-footer"><p data-save-note>${storageOK?'Saved on this browser and device. Clearing browser data clears your binder.':'Your browser could not save progress. This collection will last for this visit only.'}</p><details><summary>What is in a pack?</summary><p>Three distinct commons + one uncommon + one chase slot. The chase slot has an 80% rare chance, 17.45% uncommon chance, 2% full art chance (1 in 50 packs), 0.5% super rare chance (1 in 200 packs), and 0.05% secret rare chance (1 in 2,000 packs). Each of the two secrets is equally likely: 1 in 4,000 packs for a specific secret.</p><p>24 commons · 14 uncommons · 8 rares · 2 super rares · 2 secrets · 6 full arts. Every pack is independent; no guaranteed rare pull after a set number of packs.</p></details></footer><p class="jp-sr" role="status" aria-live="polite" data-announcement></p></div>`;
+ `:`<div class="jp-binder-tools"><label for="jp-filter">Show cards</label><select id="jp-filter"><option value="all">All ${total} cards</option><option value="owned">Collected</option><option value="missing">Still to find</option>${Object.entries(LABELS).map(([r,label])=>`<option value="${r}">${label}</option>`).join('')}</select><p>Duplicates stay in your collection.</p></div><div class="jp-binder">${CARDS.filter(c=>filter==='all'||filter==='owned'&&save.counts[c.id]||filter==='missing'&&!save.counts[c.id]||filter===c.rarity).map(c=>cardHTML(c.id,{locked:!save.counts[c.id]})).join('')||'<p class="jp-empty">No cards here yet. Your next pack is waiting.</p>'}</div>`}</div><footer class="jp-game-footer"><p data-save-note>Your binder stays in this browser on this device. Clearing site data removes it.</p><details><summary>What is in a pack?</summary><p>Three distinct commons + one uncommon + one chase slot. The chase slot has an 80% rare chance, 17.45% uncommon chance, 2% full art chance (1 in 50 packs), 0.5% super rare chance (1 in 200 packs), and 0.05% secret rare chance (1 in 2,000 packs). Each of the two secrets is equally likely: 1 in 4,000 packs for a specific secret.</p><p>24 commons · 14 uncommons · 8 rares · 2 super rares · 2 secrets · 6 full arts. Every pack is independent; no guaranteed rare pull after a set number of packs.</p></details></footer><p class="jp-sr" role="status" aria-live="polite" data-announcement></p></div>`;
+ if(problem)dialog.querySelectorAll('[data-open-pack],[data-reveal],[data-reveal-all]').forEach(b=>b.disabled=true);
  if(tab==='binder')dialog.querySelector('#jp-filter').value=filter;
 }
-function requestRip(button) {
- if (button.disabled || busy || !button.isConnected) return;
- const open = () => {
-  if (button.isConnected && !button.disabled) return rip(button);
- };
- if (navigator.locks) navigator.locks.request(KEY, open);
- else open();
-}
-
 function enablePackSwipe(container) {
  let gesture;
  container.addEventListener('pointerdown', event => {
@@ -51,7 +72,7 @@ function enablePackSwipe(container) {
   if (progress === 1) {
    const {pack} = gesture;
    gesture = undefined;
-   requestRip(pack);
+   saveAction(pack);
   }
  });
  const clear = event => {
@@ -64,13 +85,14 @@ function enablePackSwipe(container) {
  }
 }
 
-async function rip(button){
- if(busy||save.last.length&&save.revealed.length<5)return;
+function animatePack(button){
  busy=true;button.disabled=true;button.classList.add('jp-ripping');
- // Commit the entire pack before the animation/reveals, so reloads cannot lose it.
- const latest=storageOK?read():save;if(latest.last.length&&latest.revealed.length<5){save=latest;busy=false;render();return;}save=latest;const ids=rollPack();fresh=new Set(ids.filter(id=>!save.counts[id]));save=addPack(save,ids);persist();
- await new Promise(resolve=>setTimeout(resolve,matchMedia('(prefers-reduced-motion: reduce)').matches?0:650));
- busy=false;render();dialog.querySelector('[data-reveal]')?.focus();
+ setTimeout(()=>{
+  busy=false;
+  syncBinder();
+  render();
+  if(dialog.open)dialog.querySelector('[data-reveal]')?.focus();
+ },matchMedia('(prefers-reduced-motion: reduce)').matches?0:650);
 }
 function reveal(slots){
  if(busy)return;
@@ -78,12 +100,10 @@ function reveal(slots){
  if(!targets.length)return;
  for(const target of targets){
   const slot=Number(target.dataset.reveal);
-  save.revealed.push(slot);
   target.insertAdjacentHTML('afterend',cardHTML(save.last[slot],{index:slot}));
   target.nextElementSibling.classList.add('jp-flipping');
   target.remove();
  }
- persist();
  const complete=save.revealed.length===5;
  dialog.querySelector('.jp-reveal-heading p').textContent=complete
   ? 'Your five little moments.'
@@ -111,15 +131,17 @@ export function openGame(trigger){
  dialog.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.hasAttribute('data-close'))dialog.close();
+ else if(b.hasAttribute('data-retry'))refreshBinder();
  else if(b.dataset.tab&&!busy){tab=b.dataset.tab;render();dialog.querySelector(`[data-tab="${tab}"]`).focus();}
- else if(b.hasAttribute('data-open-pack'))requestRip(b);
- else if(b.hasAttribute('data-reveal'))reveal([Number(b.dataset.reveal)]);
- else if(b.hasAttribute('data-reveal-all'))reveal([0,1,2,3,4]);
+ else if(b.hasAttribute('data-open-pack'))saveAction(b);
+ else if(b.hasAttribute('data-reveal'))saveAction(b,[Number(b.dataset.reveal)]);
+ else if(b.hasAttribute('data-reveal-all'))saveAction(b,[0,1,2,3,4]);
  else if(b.dataset.inspect)inspect(Number(b.dataset.inspect));
  });
  dialog.addEventListener('change',e=>{if(e.target.id==='jp-filter'){filter=e.target.value;render();dialog.querySelector('#jp-filter').focus();}});
  dialog.addEventListener('close',()=>{document.documentElement.classList.remove('jp-playing');opener?.focus();});
- window.addEventListener('storage',e=>{if(e.key===KEY&&!busy){save=read();fresh.clear();if(dialog.open)render();}});
+ window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null)refreshBinder();});
+ window.addEventListener('pageshow',e=>{if(e.persisted)refreshBinder();});
  }
- if(busy)return;save=storageOK||!save?read():save;render();dialog.showModal();document.documentElement.classList.add('jp-playing');dialog.querySelector('[data-close]').focus();
+ if(busy)return;syncBinder();render();dialog.showModal();document.documentElement.classList.add('jp-playing');dialog.querySelector('[data-close]').focus();
 }

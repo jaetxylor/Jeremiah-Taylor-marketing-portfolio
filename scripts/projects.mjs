@@ -30,7 +30,7 @@ export function renderProject(p, next, { e, tags, brandArt }) {
         <section id="story" class="case-section">
           <p class="eyebrow">01 / The story</p><h2>Why this project exists</h2>
           <p class="case-lead">${e(p.description)}</p><p>${e(p.story)}</p>
-          ${p.screenshot ? `<a class="project-screenshot" href="/assets/${e(p.screenshot.src)}" aria-label="Open full-size Miro screenshot"><img src="/assets/${e(p.screenshot.src)}" width="1200" height="750" alt="${e(p.screenshot.alt)}"></a>` : ''}
+          ${p.screenshot ? `<a class="project-screenshot project-screenshot-${e(p.slug)}" href="/assets/${e(p.screenshot.src)}" aria-label="Open full-size ${e(p.name)} screenshot"><img src="/assets/${e(p.screenshot.src)}" width="${p.screenshot.width || 1200}" height="${p.screenshot.height || 750}" alt="${e(p.screenshot.alt)}"></a>` : ''}
         </section>
         <section id="features" class="case-section">
           <p class="eyebrow">02 / The experience</p><h2>${e(p.featuresTitle)}</h2>

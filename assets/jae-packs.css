@@ -32,3 +32,7 @@
 @media (prefers-reduced-motion: reduce) {
  .jp-ripping .jp-pack-seal { animation: none; }
 }
+
+.jp-saved,.jp-save-error{margin:0 0 6px;font:13px/1.5 system-ui;color:#bee4c7}
+.jp-save-error{padding:12px 16px;border:1px solid #e9b388;border-radius:12px;color:#ffe1bd}
+.jp-save-error button{padding:8px 12px;border:0;background:transparent;color:inherit;text-decoration:underline;cursor:pointer}

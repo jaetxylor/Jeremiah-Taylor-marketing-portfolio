@@ -37,3 +37,65 @@ test('legacy sequential reveals and arbitrary reveal slots survive reload',()=>{
  assert.deepEqual(parseSave(JSON.stringify({...save,revealed:[4,0,4,9]})).revealed,[4,0]);
  assert.equal(parseSave(JSON.stringify(save)).counts[56],1);
 });
+
+import {loadBinder,commitBinder} from '../assets/jae-binder.mjs';
+import {KEY} from '../assets/jae-packs-core.mjs';
+function storageMock(){
+ const store=new Map();
+ return {
+  getItem:key=>store.get(key)??null,
+  setItem:(key,value)=>store.set(key,value)
+ };
+}
+const firstDraw=()=>[1,2,3,25,49];
+const secondDraw=()=>[1,2,4,28,55];
+test('an unopened pack, a partial reveal, and duplicate copies survive fresh reads',()=>{
+ const store=storageMock();
+ const first=commitBinder(store,emptySave(),null,firstDraw).saved;
+ assert.deepEqual(loadBinder(store).last,firstDraw());
+ assert.equal(loadBinder(store).counts[49],1);
+ assert.equal(commitBinder(store,first,null,secondDraw).refresh,true);
+ commitBinder(store,first,[4,1]);
+ assert.deepEqual(loadBinder(store).revealed,[4,1]);
+ commitBinder(store,loadBinder(store),[0,1,2,3,4]);
+ commitBinder(store,loadBinder(store),null,secondDraw);
+ const binder=loadBinder(store);
+ assert.equal(binder.packs,2);
+ assert.equal(binder.counts[1],2);
+ assert.equal(binder.counts[49],1);
+ assert.equal(binder.counts[55],1);
+ assert.equal(Object.values(binder.counts).reduce((a,b)=>a+b),10);
+});
+test('two tabs merge reveals without overwriting a newer pack or rerolling it',()=>{
+ const store=storageMock();
+ const first=commitBinder(store,emptySave(),null,firstDraw).saved;
+ commitBinder(store,first,[2]);
+ assert.equal(commitBinder(store,first,[4]).refresh,true);
+ assert.deepEqual(loadBinder(store).revealed,[2,4]);
+ const opened=commitBinder(store,first,[0,1,3]).saved;
+ const next=commitBinder(store,opened,null,secondDraw).saved;
+ assert.equal(commitBinder(store,opened,null,()=>assert.fail('stale rip')).refresh,true);
+ assert.deepEqual(commitBinder(store,first,[1]),{saved:next,refresh:true});
+ assert.deepEqual(loadBinder(store),next);
+});
+test('failed reads, blocked writes, silent drops, and damaged saves never confirm a pack',()=>{
+ const store=storageMock();
+ const first=commitBinder(store,emptySave(),null,firstDraw).saved;
+ const stop=()=>{throw Error('storage unavailable')};
+ for(const overrides of [{getItem:stop},{setItem:stop},{setItem:()=>{}}]){
+  assert.throws(()=>commitBinder({...store,...overrides},first,[4]));
+  assert.deepEqual(loadBinder(store),first);
+ }
+ for(const raw of ['broken','{"version":2}',JSON.stringify({...first,counts:{1:1}})]){
+  store.setItem(KEY,raw);
+  assert.throws(()=>commitBinder(store,emptySave(),null,firstDraw));
+  assert.equal(store.getItem(KEY),raw);
+ }
+});
+test('legacy sequential reveals can be finished using the existing storage key',()=>{
+ const store=storageMock();
+ store.setItem('psrmalam-jae-packs-v1',JSON.stringify({...addPack(emptySave(),firstDraw()),revealed:3}));
+ assert.deepEqual(loadBinder(store).revealed,[0,1,2]);
+ commitBinder(store,loadBinder(store),[3,4]);
+ assert.equal(loadBinder(store).revealed.length,5);
+});
