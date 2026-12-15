@@ -397,10 +397,6 @@
         "text": "Keep favourite combinations in your wardrobe and look up individual pieces through retailer links."
       }
     ],
-    "principle": {
-      "title": "A preview has limits",
-      "text": "The character helps you compare colours and silhouettes. It cannot tell you whether a particular size will fit."
-    },
     "contribution": "i designed the shopping experience around a whole outfit, from the first question to a saved look.",
     "contributions": [
       {
@@ -431,14 +427,35 @@
         "text": "i built Miro for the competition. The prototype includes simulated checkout and friends’ activity."
       }
     ],
-    "competition": true
+    "competition": true,
+    "screenshot": {
+      "src": "miro-wardrobe.jpg",
+      "alt": "Miro’s wardrobe home screen with two characters in a white T-shirt and a green hoodie, alongside a prompt to dress for dinner."
+    },
+    "looks": [
+      {
+        "name": "White tee",
+        "box": "93 23 310 848",
+        "alt": "White tee, tailored dark trousers and white trainers"
+      },
+      {
+        "name": "Black polo",
+        "box": "545 20 271 851",
+        "alt": "Black polo, relaxed jeans and white trainers"
+      },
+      {
+        "name": "Rugby shirt",
+        "box": "954 21 289 852",
+        "alt": "Striped rugby shirt, jeans and white trainers"
+      }
+    ]
   },
   {
     "slug": "forge",
     "name": "Forge",
     "category": "Stripe Hackathon",
     "status": "3rd place",
-    "role": "Product design & development",
+    "role": "Product design & development · Team of three",
     "tone": "orange",
     "intro": "One place to sell tickets, run a team event and keep score live.",
     "description": "Forge helps organisers run workshops, game nights and sports days. Guests scan a QR code to join from their phones while the host runs the event on a shared screen.",
@@ -474,15 +491,15 @@
       "title": "Keep the host in the room",
       "text": "The next round, time remaining and current scores are visible together so the organiser can keep the event moving."
     },
-    "contribution": "i built the host and guest experiences and connected them to a ticketing flow for paid events.",
+    "contribution": "We built two views of the same event. The host runs the rounds from one screen while guests join, play and follow the scores on their phones.",
     "contributions": [
       {
-        "title": "Event tools",
-        "text": "i brought the schedule, QR entry and team scoring into the same live session."
+        "title": "Running the room",
+        "text": "We connected the schedule, QR check-in and live scores so everyone could follow the same round."
       },
       {
-        "title": "Tickets",
-        "text": "i connected the organiser’s ticket price to the checkout guests see when they register."
+        "title": "Selling tickets",
+        "text": "We linked the ticket price set by the organiser to Stripe Checkout for guests."
       }
     ],
     "stack": [
@@ -501,10 +518,11 @@
     "milestones": [
       {
         "label": "3rd place · Stripe Hackathon",
-        "text": "Forge placed third at the Stripe Hackathon in November 2026."
+        "text": "On 3 December 2026, our team took third place at Hack the Halls, the Stripe Singapore community hackathon."
       }
     ],
-    "competition": true
+    "competition": true,
+    "credit": "i built Forge with Syed Ahmad and Sebastian. Thank you both for making it possible."
   },
   {
     "slug": "one-of-us-is-an-ai",

@@ -73,8 +73,22 @@ body[data-page="projects"] { overflow-x: clip; }
   white-space: nowrap;
 }
 .project-card[data-category="competition"] .brand-art img { width: 100%; height: 100%; }
-.brand-art-miro { background: #f9dadf; }
 .brand-art-forge { background: #ff7848; }
 .brand-art-one-of-us-is-an-ai { background: #b8f497; }
 .project-card-actions { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 .project-card-intro { font-size: 14px; line-height: 1.6; color: var(--muted); }
+
+.project-heading .team-credit { max-width: 56ch; margin: 20px 0 0; font-size: 17px; line-height: 1.6; color: var(--ink); }
+.project-screenshot { display: block; margin-top: 26px; cursor: zoom-in; }
+.project-screenshot img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.brand-art-miro { background: #f7f8f2; }
+.brand-art-miro img { width: 100%; height: 100%; object-fit: cover; object-position: center 32%; }
+.miro-looks { border: 0; padding: 0; margin: 26px 0 0; min-width: 0; display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; }
+.miro-looks legend { padding: 0 0 16px; font-size: 17px; font-weight: 600; color: var(--ink); }
+.miro-looks input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); }
+.miro-looks label { grid-row: 2; cursor: pointer; font-size: clamp(12px, 1.4vw, 15px); line-height: 1.2; text-align: center; display: grid; place-items: center; min-height: 46px; padding: 4px; border-radius: 24px; border: 1px solid var(--line); color: var(--ink); }
+.miro-looks input:checked + label { background: #dce8d8; color: #203c32; font-weight: 600; }
+.miro-looks input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; }
+.miro-preview { display: none; grid-column: 1 / -1; grid-row: 1; border-radius: 12px; background: radial-gradient(ellipse 18% 3% at 50% calc(100% - 20px), #243d3029, transparent), #edf0e6; padding: 20px; margin-bottom: 6px; }
+.miro-looks input:checked + label + .miro-preview { display: grid; place-items: center; }
+.miro-preview svg { height: clamp(275px, 42vh, 430px); width: auto; overflow: hidden; }

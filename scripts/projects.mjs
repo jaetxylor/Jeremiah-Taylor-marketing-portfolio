@@ -4,7 +4,7 @@ export function renderProject(p, next, { e, tags, brandArt }) {
     const url = new URL(link.url);
     if (url.protocol !== 'https:') throw new Error(`Unsupported project link: ${p.slug}`);
   }
-  const nav = [['story', 'The story'], ['features', 'What it does'], ['contribution', 'My contribution'], ['stack', 'Tech stack'], ['milestones', 'Milestones'], ...(p.links.length ? [['links', 'Explore further']] : [])];
+  const nav = [['story', 'The story'], ['features', 'What it does'], ['contribution', p.credit ? 'The team' : 'My contribution'], ['stack', 'Tech stack'], ['milestones', 'Milestones'], ...(p.links.length ? [['links', 'Explore further']] : [])];
   const external = link => `href="${e(link.url)}" target="_blank" rel="noopener noreferrer"`;
   return `<article class="wrap project-detail">
     <header class="page-top project-heading">
@@ -12,6 +12,7 @@ export function renderProject(p, next, { e, tags, brandArt }) {
       <p class="eyebrow">${e(p.category)} / ${e(p.status)}</p>
       <h1>${e(p.name)}</h1>
       <p class="intro">${e(p.intro)}</p>
+      ${p.credit ? `<p class="team-credit">${e(p.credit)}</p>` : ''}
       ${p.links.length ? `<div class="project-quick-links">
         ${p.links.slice(0, p.slug === 'insourceai' ? 3 : 1).map((link, i) => `<a class="button ${i === 0 ? 'button-dark' : 'button-light'}" ${external(link)}>${e(link.label)}</a>`).join('')}
       </div>` : ''}
@@ -29,14 +30,15 @@ export function renderProject(p, next, { e, tags, brandArt }) {
         <section id="story" class="case-section">
           <p class="eyebrow">01 / The story</p><h2>Why this project exists</h2>
           <p class="case-lead">${e(p.description)}</p><p>${e(p.story)}</p>
+          ${p.screenshot ? `<a class="project-screenshot" href="/assets/${e(p.screenshot.src)}" aria-label="Open full-size Miro screenshot"><img src="/assets/${e(p.screenshot.src)}" width="1200" height="750" alt="${e(p.screenshot.alt)}"></a>` : ''}
         </section>
         <section id="features" class="case-section">
           <p class="eyebrow">02 / The experience</p><h2>${e(p.featuresTitle)}</h2>
           <ol class="project-feature-list">${p.features.map((f, i) => `<li><span class="feature-number" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><div><h3>${e(f.title)}</h3><p>${e(f.text)}</p></div></li>`).join('')}</ol>
-          <div class="project-principle"><h3>${e(p.principle.title)}</h3><p>${e(p.principle.text)}</p></div>
+          ${p.looks ? renderLooks(p.looks, e) : `<div class="project-principle"><h3>${e(p.principle.title)}</h3><p>${e(p.principle.text)}</p></div>`}
         </section>
         <section id="contribution" class="case-section">
-          <p class="eyebrow">03 / My part</p><h2>From idea to execution</h2>
+          <p class="eyebrow">03 / ${p.credit ? 'The team' : 'My part'}</p><h2>From idea to execution</h2>
           <p>${e(p.contribution)}</p>
           <dl class="project-contributions">${p.contributions.map(c => `<div><dt>${e(c.title)}</dt><dd>${e(c.text)}</dd></div>`).join('')}</dl>
         </section>
@@ -56,4 +58,18 @@ export function renderProject(p, next, { e, tags, brandArt }) {
     </div>
     <a class="next-project" href="/projects/${e(next.slug)}/"><span class="eyebrow">Next project</span><strong>${e(next.name)}</strong></a>
   </article>`;
+}
+
+// Use the same sprite bounds as the app. Native radios keep the looks keyboard accessible.
+function renderLooks(looks, e) {
+  return `<fieldset class="miro-looks">
+    <legend>Try a look on my character</legend>
+    ${looks.map((look, i) => `<input type="radio" name="outfit" id="outfit-${i}" ${i===0?'checked':''}>
+      <label for="outfit-${i}">${e(look.name)}</label>
+      <span class="miro-preview">
+        <svg role="img" aria-label="${e(look.alt)}" viewBox="${e(look.box)}" width="${look.box.split(' ')[2]}" height="${look.box.split(' ')[3]}">
+          <image width="1774" height="887" href="/assets/miro-looks.webp"/>
+        </svg>
+      </span>`).join('')}
+  </fieldset>`;
 }
