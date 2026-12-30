@@ -2,10 +2,9 @@
   {
     "slug": "phase-dj-studio",
     "name": "Phase DJ Studio",
-    "award": "Phase won first place at the Codex Hackathon.",
-    "category": "Multiplayer DJ game",
+    "category": "Codex Hackathon",
     "role": "Creator",
-    "status": "Live",
+    "status": "1st place",
     "tone": "green",
     "intro": "Mix two tracks, then invite friends onto a virtual dance floor.",
     "description": "Phase is a DJ game you can play in your browser. Practise on two decks, learn to blend tracks and play a live set for friends.",
@@ -81,7 +80,8 @@
       "height": 750,
       "alt": "Phase’s mixing desk with teal and orange turntables, audio waveforms and a crossfader between the decks."
     },
-    "showLinkLabel": true
+    "showLinkLabel": true,
+    "competition": true
   },
   {
     "slug": "neri",

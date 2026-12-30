@@ -11,7 +11,7 @@ export function renderProject(p, next, { e, tags, brandArt }) {
       <a class="back-link" href="/projects/">All projects</a>
       <p class="eyebrow">${e(p.category)} / ${e(p.status)}</p>
       <h1>${e(p.name)}</h1>
-      <p class="intro">${e(p.intro)}${p.award ? `<br><strong>${e(p.award)}</strong>` : ''}</p>
+      <p class="intro">${e(p.intro)}</p>
       ${p.credit ? `<p class="team-credit">${e(p.credit)}</p>` : ''}
       ${p.links.length ? `<div class="project-quick-links">
         ${p.links.slice(0, p.slug === 'insourceai' ? 3 : 1).map((link, i) => `<a class="button ${i === 0 ? 'button-dark' : 'button-light'}" ${external(link)}>${e(link.label)}</a>`).join('')}
