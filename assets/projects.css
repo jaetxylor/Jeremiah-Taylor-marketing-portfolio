@@ -73,8 +73,12 @@ body[data-page="projects"] { overflow-x: clip; }
   white-space: nowrap;
 }
 .project-card[data-category="competition"] .brand-art img { width: 100%; height: 100%; }
-.brand-art-phase-dj-studio, .brand-art-neri { aspect-ratio: 8 / 5; }
-.brand-art-phase-dj-studio img, .brand-art-neri img { width: 100%; height: 100%; }
+.brand-art-phase-dj-studio, .brand-art-neri, .brand-art-golden-wax, .brand-art-cream,
+.project-card .brand-art-miro, .project-card .project-video { aspect-ratio: 8 / 5; }
+.brand-art-phase-dj-studio img, .brand-art-neri img, .brand-art-golden-wax img,
+.brand-art-insourceai img { width: 100%; height: 100%; }
+.project-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #030609; border-radius: 12px; }
+.case-section .project-video { margin-top: 26px; }
 .brand-art-forge { background: #10132e; }
 .brand-art-one-of-us-is-an-ai { background: #1b1724; }
 .brand-art-forge img, .brand-art-one-of-us-is-an-ai img { width: 100%; height: 100%; object-fit: cover; object-position: top; }

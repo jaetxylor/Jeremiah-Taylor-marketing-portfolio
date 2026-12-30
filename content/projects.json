@@ -300,7 +300,17 @@
         "label": "Web Summit Qatar 2027",
         "text": "Accepted for the ALPHA startup programme for the upcoming event."
       }
-    ]
+    ],
+    "screenshot": {
+      "src": "hephe-poster.jpg",
+      "width": 1440,
+      "height": 810,
+      "alt": "Introducing Hephe, InsourceAI’s AI procurement manager."
+    },
+    "video": {
+      "src": "hephe.mp4",
+      "title": "Introducing Hephe by InsourceAI (45 seconds)"
+    }
   },
   {
     "slug": "golden-wax",
@@ -418,7 +428,13 @@
         "label": "Current relationships",
         "text": "The site presents Golden Wax’s work with Borneo Motors, Inchcape, Toyota and Lexus."
       }
-    ]
+    ],
+    "screenshot": {
+      "src": "golden-wax-screen.jpg",
+      "width": 1200,
+      "height": 750,
+      "alt": "Golden Wax Polishing’s 25th anniversary homepage with a polished black sports car and the headline “Your brand. Our craft.”"
+    }
   },
   {
     "slug": "cream",
@@ -535,7 +551,13 @@
         "label": "Building towards wider use",
         "text": "Live verification and payments depend on their production setup. Test identities and demo profiles are kept distinct from real members."
       }
-    ]
+    ],
+    "screenshot": {
+      "src": "cream-screen.jpg",
+      "width": 1200,
+      "height": 750,
+      "alt": "Cream’s “See you after class” homepage with three avatars and their pets on a virtual SMU campus."
+    }
   },
   {
     "slug": "miro",

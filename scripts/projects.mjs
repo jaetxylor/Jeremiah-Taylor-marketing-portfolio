@@ -1,4 +1,9 @@
 // Project stories are rendered at build time so every section works without JavaScript.
+export function renderProjectVideo({ video, screenshot }, e) {
+  const src = `/assets/${e(video.src)}`;
+  return `<video class="project-video" controls playsinline preload="none" poster="/assets/${e(screenshot.src)}" src="${src}" aria-label="${e(video.title)}"><a href="${src}">${e(video.title)}</a></video>`;
+}
+
 export function renderProject(p, next, { e, tags, brandArt }) {
   for (const link of p.links) {
     const url = new URL(link.url);
@@ -20,7 +25,7 @@ export function renderProject(p, next, { e, tags, brandArt }) {
     <div class="detail-layout project-story-layout">
       <aside class="detail-aside">
         <div class="project-rail">
-          <div class="project-rail-brand">${brandArt(p.slug)}</div>
+          <div class="project-rail-brand">${brandArt(p.slug, p.screenshot?.src)}</div>
           <p class="eyebrow">Project at a glance</p>
           <dl><dt>My role</dt><dd>${e(p.role)}</dd><dt>Status</dt><dd>${e(p.status)}</dd><dt>Focus</dt><dd>${tags(p.tags)}</dd></dl>
           <nav class="project-sections" aria-label="On this project page">${nav.map(([id, label]) => `<a href="#${id}">${e(label)}</a>`).join('')}</nav>
@@ -30,7 +35,7 @@ export function renderProject(p, next, { e, tags, brandArt }) {
         <section id="story" class="case-section">
           <p class="eyebrow">01 / The story</p><h2>Why this project exists</h2>
           <p class="case-lead">${e(p.description)}</p><p>${e(p.story)}</p>
-          ${p.screenshot ? `<a class="project-screenshot project-screenshot-${e(p.slug)}" href="/assets/${e(p.screenshot.src)}" aria-label="Open full-size ${e(p.name)} screenshot"><img src="/assets/${e(p.screenshot.src)}" width="${p.screenshot.width || 1200}" height="${p.screenshot.height || 750}" alt="${e(p.screenshot.alt)}"></a>` : ''}
+          ${p.video ? renderProjectVideo(p, e) : p.screenshot ? `<a class="project-screenshot project-screenshot-${e(p.slug)}" href="/assets/${e(p.screenshot.src)}" aria-label="Open full-size ${e(p.name)} screenshot"><img src="/assets/${e(p.screenshot.src)}" width="${p.screenshot.width || 1200}" height="${p.screenshot.height || 750}" alt="${e(p.screenshot.alt)}"></a>` : ''}
         </section>
         <section id="features" class="case-section">
           <p class="eyebrow">02 / The experience</p><h2>${e(p.featuresTitle)}</h2>
