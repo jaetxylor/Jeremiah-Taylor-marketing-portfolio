@@ -1,5 +1,175 @@
 [
   {
+    "slug": "phase-dj-studio",
+    "name": "Phase DJ Studio",
+    "category": "Multiplayer DJ game",
+    "role": "Creator",
+    "status": "Live",
+    "tone": "green",
+    "intro": "Mix two tracks, then invite friends onto a virtual dance floor.",
+    "description": "Phase is a DJ game you can play in your browser. Practise on two decks, learn to blend tracks and play a live set for friends.",
+    "story": "Can you DJ for your friends when everyone’s at home? i built both sides of the room in Phase. You get the decks. Your friends get to pick an avatar, choose a signature dance and hear every transition you make.",
+    "tags": [
+      "Music",
+      "Multiplayer",
+      "Game design"
+    ],
+    "links": [
+      {
+        "label": "Play Phase",
+        "url": "https://phase-dj-studio.jaetxylor.chatgpt.site/",
+        "description": "Try a mixing lesson or invite friends to a live set."
+      }
+    ],
+    "featuresTitle": "From the first beat to a live set",
+    "features": [
+      {
+        "title": "Learn a transition",
+        "text": "Start the first deck, sync the second and slide the crossfader across to hear one track give way to the next."
+      },
+      {
+        "title": "Make the mix your own",
+        "text": "Loop a few beats, scratch a record or turn down the bass on one deck as you bring in the other."
+      },
+      {
+        "title": "Invite your crowd",
+        "text": "Share a link or room code. Friends join the dance floor as avatars and hear the mix as you play it."
+      }
+    ],
+    "principle": {
+      "title": "One mix for the whole room",
+      "text": "Cut the bass for a few beats and bring it back in. Your friends hear the change on the dance floor as you make it at the desk."
+    },
+    "contribution": "i designed the mixing desk, the lessons and the dance floor, then connected them in the browser.",
+    "contributions": [
+      {
+        "title": "The decks",
+        "text": "i gave each deck its own colour and waveform so you can tell at a glance which track you’re adjusting."
+      },
+      {
+        "title": "The dance floor",
+        "text": "i gave listeners their own camera and volume controls so they can choose how to experience a set."
+      }
+    ],
+    "stack": [
+      {
+        "layer": "Mixer",
+        "tools": "Web Audio API",
+        "purpose": "The browser blends the two decks and applies filters and EQ as you play."
+      },
+      {
+        "layer": "Live rooms",
+        "tools": "Cloudflare Workers · D1",
+        "purpose": "Room codes connect the DJ and guests while the room relays the live mix and lighting cues."
+      }
+    ],
+    "milestonesTitle": "How the studio grew",
+    "milestones": [
+      {
+        "label": "Solo practice",
+        "text": "A guided lesson takes you through a complete transition on the mixing desk."
+      },
+      {
+        "label": "Multiplayer sets",
+        "text": "You can now take the same mix live and see friends dancing in the room."
+      }
+    ],
+    "screenshot": {
+      "src": "phase-dj-studio.jpg",
+      "width": 1200,
+      "height": 750,
+      "alt": "Phase’s mixing desk with teal and orange turntables, audio waveforms and a crossfader between the decks."
+    },
+    "showLinkLabel": true
+  },
+  {
+    "slug": "neri",
+    "name": "Neri",
+    "category": "Christian app",
+    "role": "Creator",
+    "status": "Live",
+    "tone": "blue",
+    "intro": "Read Scripture, watch animated Bible stories and follow Jesus’ journeys on a map.",
+    "description": "Neri is a Christian app for reading Scripture, exploring Bible stories and making time for prayer. It includes 13 Bible editions across Catholic and Protestant collections.",
+    "story": "Where did Jesus go next? i built the atlas around questions like that. You can follow a route through Galilee, stop at a town and open the passage that describes what happened there.",
+    "tags": [
+      "Faith",
+      "Bible study",
+      "Animation"
+    ],
+    "links": [
+      {
+        "label": "Open Neri",
+        "url": "https://selah-bible-stories.jaetxylor.chatgpt.site/",
+        "description": "Start with today’s devotional or choose a book of the Bible."
+      }
+    ],
+    "featuresTitle": "A closer look at a passage",
+    "features": [
+      {
+        "title": "Read or listen",
+        "text": "Choose a Bible edition, open a chapter and read at your own pace or listen to the narration."
+      },
+      {
+        "title": "Watch the story",
+        "text": "Select a passage to watch an animated scene and follow the verses in the captions."
+      },
+      {
+        "title": "Explore the atlas",
+        "text": "Switch between Matthew, Mark, Luke and John to see how each Gospel follows Jesus from place to place."
+      },
+      {
+        "title": "Return to a verse",
+        "text": "Sign in to save a personal note alongside a verse. My Journey keeps your reflections and reading progress together."
+      }
+    ],
+    "principle": {
+      "title": "Keep Scripture close",
+      "text": "A scene can help you picture a place or a moment. Each story links back to the Bible so you can read the words in context."
+    },
+    "contribution": "i designed Neri around the passage itself, from choosing a chapter to exploring a place or writing down a thought.",
+    "contributions": [
+      {
+        "title": "Scripture and animation",
+        "text": "i matched scenes to verse references and checked the captions against the selected Bible edition."
+      },
+      {
+        "title": "Reading and prayer",
+        "text": "i brought daily devotionals, guided prayer and reading plans into the same app as the Bible reader."
+      }
+    ],
+    "stack": [
+      {
+        "layer": "Illustration",
+        "tools": "JavaScript · Canvas",
+        "purpose": "The browser draws the animated scenes and the terrain of the 3D atlas."
+      },
+      {
+        "layer": "Verse notes",
+        "tools": "Cloudflare Workers · D1",
+        "purpose": "Signed-in readers can save notes against a verse and find them again across editions."
+      }
+    ],
+    "milestonesTitle": "Inside Neri today",
+    "milestones": [
+      {
+        "label": "Two Bible collections",
+        "text": "The reader covers the 73 books of the Catholic Bible and the 66 books of the Protestant Bible."
+      },
+      {
+        "label": "Four Gospel journeys",
+        "text": "Matthew, Mark, Luke and John each have a route through the atlas."
+      }
+    ],
+    "screenshot": {
+      "src": "neri.jpg",
+      "width": 1200,
+      "height": 750,
+      "alt": "Neri’s home screen with a devotional on Luke 2:32, a sunset over the water and links to the Bible, prayer guides, videos and atlas."
+    },
+    "showLinkLabel": true
+  },
+  {
     "slug": "insourceai",
     "name": "InsourceAI",
     "category": "Company & product",
