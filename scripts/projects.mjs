@@ -1,7 +1,8 @@
 // Project stories are rendered at build time so every section works without JavaScript.
 export function renderProjectVideo({ video, screenshot }, e) {
   const src = `/assets/${e(video.src)}`;
-  return `<video class="project-video" controls playsinline preload="none" poster="/assets/${e(screenshot.src)}" src="${src}" aria-label="${e(video.title)}"><a href="${src}">${e(video.title)}</a></video>`;
+  return `<video class="project-video" controls muted loop playsinline preload="none" poster="/assets/${e(screenshot.src)}" src="${src}" aria-label="${e(video.title)}"><a href="${src}">${e(video.title)}</a></video>
+    <script type="module" src="/assets/project-video.js?v=1"></script>`;
 }
 
 export function renderProject(p, next, { e, tags, brandArt }) {
